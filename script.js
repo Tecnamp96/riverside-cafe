@@ -1,7 +1,10 @@
 /* ============================================
    RIVERSIDE CAFE - JAVASCRIPT
-   Flip menu, mobile nav, scroll effects
+   Flip book menu (desktop) / accordion (mobile),
+   mobile nav overlay, scroll effects
    ============================================ */
+
+document.documentElement.classList.add('js');
 
 document.addEventListener('DOMContentLoaded', function () {
 
@@ -11,136 +14,146 @@ document.addEventListener('DOMContentLoaded', function () {
   /* ---------- Sticky nav shadow on scroll ---------- */
   var nav = document.getElementById('nav');
   window.addEventListener('scroll', function () {
-    if (window.scrollY > 30) {
-      nav.classList.add('scrolled');
-    } else {
-      nav.classList.remove('scrolled');
-    }
+    nav.classList.toggle('scrolled', window.scrollY > 30);
+  }, { passive: true });
+
+  /* ---------- Mobile nav overlay ---------- */
+  var navToggle = document.getElementById('navToggle');
+  var navClose = document.getElementById('navClose');
+  var mobileNav = document.getElementById('mobileNav');
+
+  function setOverlay(open) {
+    mobileNav.classList.toggle('open', open);
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+  navToggle.addEventListener('click', function () { setOverlay(true); });
+  navClose.addEventListener('click', function () { setOverlay(false); });
+  mobileNav.querySelectorAll('a').forEach(function (link) {
+    link.addEventListener('click', function () { setOverlay(false); });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && mobileNav.classList.contains('open')) setOverlay(false);
   });
 
-  /* ---------- Mobile menu toggle ---------- */
-  var navToggle = document.getElementById('navToggle');
-  var navLinks = document.getElementById('navLinks');
-  navToggle.setAttribute('aria-expanded', 'false');
-  navToggle.addEventListener('click', function () {
-    var open = navLinks.classList.toggle('open');
-    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-  });
-  // Close mobile menu when a link is clicked
-  navLinks.querySelectorAll('a').forEach(function (link) {
-    link.addEventListener('click', function () {
-      navLinks.classList.remove('open');
-      navToggle.setAttribute('aria-expanded', 'false');
+  /* ---------- Menu: flip book (desktop) / accordion (mobile) ---------- */
+  var mq = window.matchMedia('(max-width: 767px)');
+  var leaves = Array.prototype.slice.call(document.querySelectorAll('.leaf'));
+  var dots = Array.prototype.slice.call(document.querySelectorAll('.menu-dots .dot'));
+  var prevBtn = document.getElementById('prevBtn');
+  var nextBtn = document.getElementById('nextBtn');
+  var cover = document.getElementById('coverBtn');
+  var flipped = 0; // number of leaves turned; 0 = cover showing, 3 = drinks
+
+  function renderBook() {
+    var n = leaves.length;
+    leaves.forEach(function (leaf, i) {
+      leaf.classList.toggle('flipped', i < flipped);
+      leaf.style.zIndex = (i < flipped) ? String(i) : String(n - i);
+    });
+    dots.forEach(function (dot, d) {
+      dot.classList.toggle('active', d === flipped);
+    });
+    prevBtn.disabled = (flipped === 0);
+    nextBtn.disabled = (flipped === leaves.length - 1);
+  }
+
+  function goTo(n) {
+    if (mq.matches) return;
+    flipped = Math.max(0, Math.min(leaves.length - 1, n));
+    renderBook();
+  }
+
+  prevBtn.addEventListener('click', function () { goTo(flipped - 1); });
+  nextBtn.addEventListener('click', function () { goTo(flipped + 1); });
+  dots.forEach(function (dot) {
+    dot.addEventListener('click', function () {
+      goTo(parseInt(dot.getAttribute('data-spread'), 10));
     });
   });
 
-  /* ---------- FLIP MENU LOGIC ---------- */
-  // Pages in order. The cover is index 0, then the three content pages.
-  var pages = [
-    document.getElementById('page-cover'),
-    document.getElementById('page-1'),
-    document.getElementById('page-2'),
-    document.getElementById('page-3')
-  ];
-  // The "spreads" the visitor can land on: 0 = cover showing, 1 = breakfast, 2 = lunch, 3 = drinks
-  var totalSpreads = 4;
-  var current = 0; // start on the cover
-
-  var prevBtn = document.getElementById('prevBtn');
-  var nextBtn = document.getElementById('nextBtn');
-  var dotsWrap = document.getElementById('menuDots');
-
-  // Build the page indicator dots (one per content page: breakfast, lunch, drinks)
-  var dotLabels = ['Breakfast', 'Lunch', 'Drinks'];
-  var dots = [];
-  for (var i = 0; i < dotLabels.length; i++) {
-    var dot = document.createElement('button');
-    dot.className = 'dot';
-    dot.setAttribute('aria-label', dotLabels[i]);
-    (function (targetSpread) {
-      dot.addEventListener('click', function () { goTo(targetSpread); });
-    })(i + 1);
-    dotsWrap.appendChild(dot);
-    dots.push(dot);
-  }
-
-  function render() {
-    // A page is flipped (turned to the left) if its index is less than current
-    for (var i = 0; i < pages.length; i++) {
-      if (i < current) {
-        pages[i].classList.add('flipped');
-      } else {
-        pages[i].classList.remove('flipped');
-      }
-    }
-    // Update dots: active dot matches the current content page
-    for (var d = 0; d < dots.length; d++) {
-      if (d === current - 1) {
-        dots[d].classList.add('active');
-      } else {
-        dots[d].classList.remove('active');
-      }
-    }
-    // Update arrow states
-    prevBtn.disabled = (current === 0);
-    nextBtn.disabled = (current === totalSpreads - 1);
-  }
-
-  function goTo(spread) {
-    if (spread < 0) spread = 0;
-    if (spread > totalSpreads - 1) spread = totalSpreads - 1;
-    current = spread;
-    render();
-  }
-
-  function next() { goTo(current + 1); }
-  function prev() { goTo(current - 1); }
-
-  nextBtn.addEventListener('click', next);
-  prevBtn.addEventListener('click', prev);
-
-  // The cover acts as a button (role="button" tabindex="0" in the HTML):
-  // open on click, Enter, or Space
-  var cover = document.getElementById('page-cover');
-  cover.addEventListener('click', function () {
-    if (current === 0) next();
+  // Clicking a page (outside its scrollable text) advances; the cover opens the book
+  leaves.forEach(function (leaf, i) {
+    var front = leaf.querySelector('.leaf-front');
+    front.addEventListener('click', function (e) {
+      if (mq.matches) return;
+      if (e.target.closest('.page-scroll')) return; // let readers select text
+      goTo(flipped >= leaves.length - 1 ? 0 : flipped + 1);
+    });
   });
   cover.addEventListener('keydown', function (e) {
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
-      if (current === 0) next();
+      goTo(flipped + 1);
     }
   });
 
-  // Keyboard arrows flip pages — but only while focus is inside the menu,
-  // so arrow-key page scrolling elsewhere is left alone
+  // Keyboard arrows flip pages — only while focus is inside the menu section
   document.addEventListener('keydown', function (e) {
+    if (mq.matches) return;
     var menuSection = document.getElementById('menu');
     if (!menuSection.contains(document.activeElement)) return;
-    if (e.key === 'ArrowRight') next();
-    if (e.key === 'ArrowLeft') prev();
+    if (e.key === 'ArrowRight') goTo(flipped + 1);
+    if (e.key === 'ArrowLeft') goTo(flipped - 1);
   });
 
-  render();
+  /* Accordion (mobile) */
+  var accHeaders = Array.prototype.slice.call(document.querySelectorAll('.acc-header'));
+  var openPanel = 1; // breakfast open by default
 
-  /* ---------- Fade-up on scroll ---------- */
-  var faders = document.querySelectorAll('.review-card, .gallery-item, .stat, .find-row');
+  function renderAccordion() {
+    accHeaders.forEach(function (header) {
+      var panel = parseInt(header.getAttribute('data-panel'), 10);
+      var leaf = header.closest('.leaf');
+      var isOpen = (panel === openPanel);
+      leaf.classList.toggle('open', isOpen);
+      header.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      header.querySelector('.acc-icon').textContent = isOpen ? '−' : '+';
+    });
+  }
+
+  accHeaders.forEach(function (header) {
+    header.addEventListener('click', function () {
+      var panel = parseInt(header.getAttribute('data-panel'), 10);
+      openPanel = (openPanel === panel) ? 0 : panel;
+      renderAccordion();
+    });
+  });
+
+  function applyMode() {
+    if (mq.matches) {
+      renderAccordion();
+    } else {
+      renderBook();
+    }
+  }
+  if (mq.addEventListener) mq.addEventListener('change', applyMode);
+  else mq.addListener(applyMode);
+  applyMode();
+  renderAccordion();
+
+  /* ---------- Scroll reveal (staggered within each section) ---------- */
+  var reveals = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
   if ('IntersectionObserver' in window) {
-    faders.forEach(function (el) {
-      el.style.opacity = '0';
-      el.style.transform = 'translateY(20px)';
-      el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    // Stagger siblings: each consecutive reveal in the same parent starts a touch later
+    var groups = new Map();
+    reveals.forEach(function (el) {
+      var parent = el.parentElement;
+      var idx = groups.get(parent) || 0;
+      el.style.setProperty('--reveal-delay', (idx * 0.08) + 's');
+      groups.set(parent, idx + 1);
     });
     var observer = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
-          entry.target.style.opacity = '1';
-          entry.target.style.transform = 'translateY(0)';
+          entry.target.classList.add('revealed');
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.15 });
-    faders.forEach(function (el) { observer.observe(el); });
+    }, { threshold: 0.12 });
+    reveals.forEach(function (el) { observer.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add('revealed'); });
   }
 
 });

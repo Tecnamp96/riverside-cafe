@@ -6,6 +6,7 @@
   <title>Riverside Cafe | Award-Winning Coffee & Food, Town Basin Whangarei</title>
   <meta name="description" content="Riverside Cafe at Whangarei's Town Basin Marina. Award-winning Chiasso coffee, fresh breakfast and lunch, waterfront views. Open 7 days, 8am to 5pm.">
   <meta name="keywords" content="Riverside Cafe, Whangarei cafe, Town Basin, breakfast Whangarei, lunch Whangarei, coffee Whangarei, waterfront dining Northland">
+  <meta name="theme-color" content="#2A7D8E">
 
   <link rel="canonical" href="https://riverside-cafe.netlify.app/">
 
@@ -13,8 +14,18 @@
   <meta property="og:title" content="Riverside Cafe | Town Basin Whangarei">
   <meta property="og:description" content="Award-winning coffee, fresh food, and waterfront views at Whangarei's Town Basin Marina. Open 7 days.">
   <meta property="og:type" content="restaurant.restaurant">
-  <meta property="og:image" content="https://riverside-cafe.netlify.app/images/hero-composite.jpeg">
+  <meta property="og:image" content="https://riverside-cafe.netlify.app/images/hero-new.jpeg">
+  <meta property="og:image:width" content="1376">
+  <meta property="og:image:height" content="768">
   <meta property="og:url" content="https://riverside-cafe.netlify.app/">
+  <meta property="og:site_name" content="Riverside Cafe">
+  <meta property="og:locale" content="en_NZ">
+
+  <!-- Twitter card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Riverside Cafe | Town Basin Whangarei">
+  <meta name="twitter:description" content="Award-winning coffee, fresh food, and waterfront views at Whangarei's Town Basin Marina. Open 7 days.">
+  <meta name="twitter:image" content="https://riverside-cafe.netlify.app/images/hero-new.jpeg">
 
   <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
 
@@ -29,13 +40,21 @@
     "telephone": "+64-9-430-0467",
     "email": "info@riversidecafe.co.nz",
     "url": "https://riverside-cafe.netlify.app",
-    "image": "https://riverside-cafe.netlify.app/images/hero-composite.jpeg",
+    "image": "https://riverside-cafe.netlify.app/images/hero-new.jpeg",
+    "menu": "https://riverside-cafe.netlify.app/#menu",
+    "sameAs": ["https://www.facebook.com/riversidecafe/"],
+    "hasMap": "https://www.google.com/maps?q=Riverside+Cafe+14+Quayside+Town+Basin+Whangarei",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "14 Quayside, Town Basin",
       "addressLocality": "Whangarei",
       "postalCode": "0110",
       "addressCountry": "NZ"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": -35.7243,
+      "longitude": 174.3254
     },
     "openingHoursSpecification": [{
       "@type": "OpeningHoursSpecification",
@@ -47,7 +66,7 @@
   </script>
 
   <!-- Hero is the LCP image — start fetching it immediately -->
-  <link rel="preload" as="image" href="images/hero-composite.jpeg">
+  <link rel="preload" as="image" href="images/hero-new.jpeg">
 
   <!-- Google Fonts: DM Serif Display + Jost -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -58,29 +77,50 @@
 </head>
 <body>
 
+  <a class="skip-link" href="#menu">Skip to menu</a>
+
   <!-- ============ NAVIGATION ============ -->
   <header class="nav" id="nav">
     <div class="nav-inner">
-      <a href="#hero" class="nav-logo">Riverside Cafe</a>
-      <nav class="nav-links" id="navLinks">
+      <a href="#top" class="nav-logo">
+        <svg width="30" height="30" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M34 8 L34 40 L13 40 C13 28 22 14 34 8 Z" fill="#2A7D8E"/>
+          <path d="M37 12 L37 40 L51 40 C51 30 45 19 37 12 Z" fill="#1F6070"/>
+          <path d="M8 44 C12 52 22 56 32 56 C42 56 52 52 56 44 C44 47 20 47 8 44 Z" fill="#1F2A2E"/>
+        </svg>
+        <span>Riverside Caf&eacute;</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
         <a href="#menu">Menu</a>
         <a href="#gallery">Gallery</a>
         <a href="#reviews">Reviews</a>
-        <a href="#find-us">Find Us</a>
+        <a href="#find-us">Find us</a>
+        <a href="tel:094300467" class="nav-phone">09 430 0467</a>
       </nav>
-      <a href="tel:094300467" class="nav-phone">09 430 0467</a>
-      <button class="nav-toggle" id="navToggle" aria-label="Open menu">
-        <span></span><span></span><span></span>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
       </button>
     </div>
   </header>
 
+  <!-- ============ MOBILE NAV OVERLAY ============ -->
+  <div class="mobile-nav" id="mobileNav">
+    <button class="mobile-nav-close" id="navClose" aria-label="Close menu">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <a href="#menu">Menu</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#find-us">Find us</a>
+    <a href="tel:094300467" class="mobile-nav-call">Call 09 430 0467</a>
+  </div>
+
   <!-- ============ HERO ============ -->
-  <section class="hero" id="hero">
-    <div class="hero-bg"></div>
+  <section class="hero" id="top">
+    <div class="hero-bg" role="img" aria-label="Riverside Cafe on the water at Whangarei's Town Basin Marina"></div>
     <div class="hero-overlay"></div>
     <div class="hero-content">
-      <h1>Award-winning coffee.<br>Town Basin views.<br>Every day.</h1>
+      <h1>Award-winning coffee. Town Basin views. Every day.</h1>
       <p class="hero-sub">Breakfast and lunch daily, 8am to 5pm. Right on the water at Whangarei's Town Basin Marina.</p>
       <div class="hero-cta">
         <a href="#menu" class="btn btn-primary">Open the menu</a>
@@ -91,140 +131,290 @@
 
   <!-- ============ INFO STRIP ============ -->
   <div class="info-strip">
-    <div class="info-item">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-      <span>Open 7 days, 8am&ndash;5pm</span>
-    </div>
-    <div class="info-item">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14 0"/><path d="M8.5 16.05a6 6 0 0 1 7 0"/><path d="M2 8.82a15 15 0 0 1 20 0"/><line x1="12" y1="20" x2="12" y2="20"/></svg>
-      <span>Free WiFi</span>
-    </div>
-    <div class="info-item">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7.4-6.3-4.6L5.7 21 8 14 2 9.4h7.6z"/></svg>
-      <span>Fully licensed</span>
-    </div>
-    <div class="info-item">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-      <span>Free parking</span>
+    <div class="info-inner">
+      <div class="info-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke-linecap="round"/></svg>
+        <span>Open 7 days &middot; 8am&ndash;5pm</span>
+      </div>
+      <div class="info-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M5 12.5a10 10 0 0 1 14 0M8 16a5.5 5.5 0 0 1 8 0M2 9a15 15 0 0 1 20 0"/><circle cx="12" cy="19" r="1" fill="currentColor" stroke="none"/></svg>
+        <span>Free WiFi</span>
+      </div>
+      <div class="info-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V8l7-4 7 4v13"/><path d="M9 21v-6h6v6"/></svg>
+        <span>Fully licensed</span>
+      </div>
+      <div class="info-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg>
+        <span>Free parking</span>
+      </div>
     </div>
   </div>
 
-  <!-- ============ MENU (FLIP CARD) ============ -->
+  <!-- ============ MENU (FLIP BOOK / ACCORDION) ============ -->
   <section class="menu-section" id="menu">
     <div class="section-head">
-      <h2>What's on</h2>
-      <p>Fresh, seasonal food with classic Kiwi cafe favourites and a modern twist.</p>
-      <p class="gf-note">Gluten free options available throughout &mdash; please ask our friendly staff.</p>
+      <p class="eyebrow" data-reveal>The menu</p>
+      <h2 data-reveal>What's on</h2>
+      <p data-reveal>Fresh, seasonal food with classic Kiwi cafe favourites and a modern twist.</p>
+      <p class="gf-note" data-reveal>Gluten free options are available throughout &mdash; please ask our friendly staff.</p>
     </div>
 
     <div class="menu-stage">
       <div class="menu-book" id="menuBook">
 
-        <!-- COVER (acts as a button: opens the menu on click, Enter, or Space) -->
-        <div class="page page-cover" id="page-cover" role="button" tabindex="0" aria-label="Open the menu">
-          <div class="page-face page-front cover-front">
-            <div class="cover-logo">
-              <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-                <path d="M20 60 L30 40 C40 20 60 25 55 35 Z" fill="#2A7D8E"/>
-                <path d="M22 62 C30 58 45 58 52 62 C48 70 30 70 22 62 Z" fill="#1F2A2E"/>
+        <!-- Leaf 0: COVER (desktop flip book only) -->
+        <div class="leaf leaf-cover" data-leaf="0">
+          <div class="leaf-front" role="button" tabindex="0" aria-label="Open the menu" id="coverBtn">
+            <div class="cover-inner">
+              <div class="cover-frame" aria-hidden="true"></div>
+              <svg width="92" height="92" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <path d="M34 6 L34 40 L11 40 C11 27 21 12 34 6 Z" fill="#2A7D8E"/>
+                <path d="M37 10 L37 40 L53 40 C53 29 46 18 37 10 Z" fill="#1F6070"/>
+                <path d="M6 44 C11 53 22 57 32 57 C42 57 53 53 58 44 C45 47 19 47 6 44 Z" fill="#1F2A2E"/>
               </svg>
-            </div>
-            <h3>Riverside Cafe</h3>
-            <p class="cover-tag">Town Basin, Whangarei</p>
-            <div class="cover-prompt">
-              <span>Tap to open</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11V6a2 2 0 0 1 4 0v5"/><path d="M13 11V4a2 2 0 0 1 4 0v7"/><path d="M17 11V7a2 2 0 0 1 4 0v9a6 6 0 0 1-6 6h-2a6 6 0 0 1-5-3l-3-5a2 2 0 0 1 3-2l2 2"/></svg>
+              <h3>Riverside Caf&eacute;</h3>
+              <p class="cover-tag">Est. Town Basin, Whangarei</p>
+              <p class="cover-sub">Breakfast &middot; Lunch &middot; Coffee</p>
+              <span class="cover-prompt">
+                <span>Click to open</span>
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10"/><path d="M12 10V4.5a1.5 1.5 0 0 1 3 0V10"/><path d="M15 10V6.5a1.5 1.5 0 0 1 3 0V13c0 4-2.5 7-6.5 7S6 18 5 15l-1.2-2.8a1.5 1.5 0 0 1 2.6-1.5L8 13"/></svg>
+              </span>
             </div>
           </div>
+          <div class="leaf-back" aria-hidden="true"></div>
         </div>
 
-        <!-- PAGE 1: BREAKFAST -->
-        <div class="page page-content" id="page-1">
-          <div class="page-face page-front">
-            <div class="menu-page-inner">
-              <div class="menu-img" style="background-image:url('images/eggs-benedict.jpg')"></div>
-              <h3 class="menu-cat">Breakfast</h3>
-              <p class="menu-time">From 8:00am &middot; Gluten free options available</p>
-              <div class="menu-items">
-                <div class="m-item"><div class="m-row"><span class="m-name">Toasted Bagel / Wholegrain Toast / Croissant</span><span class="m-price">$9.90</span></div><span class="m-desc">With butter and preserves</span></div>
-                <div class="m-item"><div class="m-row"><span class="m-name">Free-range Eggs (2)</span><span class="m-price">$12.90</span></div><span class="m-desc">Poached or scrambled on wholegrain toast</span></div>
-                <div class="m-item"><div class="m-row"><span class="m-name">Toasted Bagel with Filling</span><span class="m-price">from $16.90</span></div><span class="m-desc">Ham, cheese & tomato $16.90 / Avocado, brie & tomato $17.90 / Smoked salmon & cream cheese $20.90</span></div>
-                <div class="m-item"><div class="m-row"><span class="m-name">Creamy Mushrooms on Ciabatta</span><span class="m-price">$22.90</span></div><span class="m-desc">With local smoky grilled bacon</span></div>
-                <div class="m-item"><div class="m-row"><span class="m-name">3 Egg Omelette</span><span class="m-price">$22.90</span></div><span class="m-desc">Wholegrain toast. Bacon & mushroom / salmon & spinach / avocado, cheese & tomato</span></div>
-                <div class="m-item"><div class="m-row"><span class="m-name">Eggs Benedict</span><span class="m-price">from $20.00</span></div><span class="m-desc">Poached eggs, English muffin, mustard seeded hollandaise. Spinach $20 / Bacon $24.50 / Salmon $26.90</span></div>
-                <div class="m-item"><div class="m-row"><span class="m-name">B.E.S.T</span><span class="m-price">$22.50</span></div><span class="m-desc">Bacon, poached eggs, sausages & grilled tomato on wholegrain toast</span></div>
-                <div class="m-item"><div class="m-row"><span class="m-name">Belgian Waffles or Hotcake Stack</span><span class="m-price">$23.90</span></div><span class="m-desc">Grilled banana, bacon, maple syrup & whipped cream</span></div>
-                <div class="m-item"><div class="m-row"><span class="m-name">Smashed Avo on Rye</span><span class="m-price">$25.90</span></div><span class="m-desc">Grilled tomatoes, portobello, capsicum, red onion, feta, olive oil</span></div>
-                <div class="m-item"><div class="m-row"><span class="m-name">Full Kiwi Breakfast</span><span class="m-price">$27.50</span></div><span class="m-desc">Bacon, 2 eggs, sausages, tomato, mushroom, hash brown, baked beans, toast</span></div>
+        <!-- Leaf 1: BREAKFAST -->
+        <div class="leaf" data-leaf="1">
+          <div class="leaf-front">
+            <button class="acc-header" data-panel="1" aria-expanded="true">
+              <span>Breakfast</span><span class="acc-icon" aria-hidden="true">&minus;</span>
+            </button>
+            <div class="acc-body">
+              <div class="page-img img-breakfast" role="img" aria-label="Eggs Benedict with hollandaise on an English muffin"></div>
+              <div class="page-scroll">
+                <div class="page-title">
+                  <h3>Breakfast</h3>
+                  <span>from 8:00am</span>
+                </div>
+                <p class="page-note">Gluten free options available &mdash; please ask</p>
+
+                <div class="m-item">
+                  <div class="m-row"><span class="m-name">Toasted Bagel, Wholegrain Toast or warmed Croissant</span><span class="m-dots"></span><span class="m-price">$9.90</span></div>
+                  <p class="m-desc">with butter and preserves</p>
+                </div>
+                <div class="m-item">
+                  <div class="m-row"><span class="m-name">Free-range Eggs (2)</span><span class="m-dots"></span><span class="m-price">$12.90</span></div>
+                  <p class="m-desc">on wholegrain toast, poached or creamy scrambled</p>
+                </div>
+                <div class="m-item">
+                  <div class="m-row"><span class="m-name">Toasted Bagel with filling</span></div>
+                  <p class="m-desc">served with small salad and fruit chutney</p>
+                  <div class="m-sub"><span>Ham, cheese and tomato</span><span class="m-dots"></span><span class="m-price-s">$16.90</span></div>
+                  <div class="m-sub"><span>Avocado, brie and tomato &middot; add bacon +$4.00</span><span class="m-dots"></span><span class="m-price-s">$17.90</span></div>
+                  <div class="m-sub"><span>Smoked salmon and cream cheese</span><span class="m-dots"></span><span class="m-price-s">$20.90</span></div>
+                </div>
+                <div class="m-item">
+                  <div class="m-row"><span class="m-name">Creamy Mushrooms on Toasted Ciabatta</span><span class="m-dots"></span><span class="m-price">$22.90</span></div>
+                  <p class="m-desc">with local smoky grilled bacon</p>
+                </div>
+                <div class="m-item">
+                  <div class="m-row"><span class="m-name">3 Egg Omelette</span><span class="m-dots"></span><span class="m-price">$22.90</span></div>
+                  <p class="m-desc">with wholegrain toast. Choice of bacon &amp; creamy mushrooms / smoked salmon &amp; spinach / avocado, cheese &amp; tomato</p>
+                </div>
+                <div class="m-item">
+                  <div class="m-row"><span class="m-name">Eggs Benedict</span></div>
+                  <p class="m-desc">poached eggs on an English muffin with baby spinach and home-made mustard seeded hollandaise</p>
+                  <div class="m-sub"><span>Spinach, tomato and mushrooms <span class="tag tag-v">V</span></span><span class="m-dots"></span><span class="m-price-s">$20.00</span></div>
+                  <div class="m-sub"><span>Bacon</span><span class="m-dots"></span><span class="m-price-s">$24.50</span></div>
+                  <div class="m-sub"><span>Smoked salmon</span><span class="m-dots"></span><span class="m-price-s">$26.90</span></div>
+                </div>
+                <div class="m-item">
+                  <div class="m-row"><span class="m-name">B.E.S.T</span><span class="m-dots"></span><span class="m-price">$22.50</span></div>
+                  <p class="m-desc">bacon, poached eggs, sausages and grilled tomato on wholegrain toast</p>
+                </div>
+                <div class="m-item">
+                  <div class="m-row"><span class="m-name">Belgian Waffles or Hotcake Stack</span><span class="m-dots"></span><span class="m-price">$23.90</span></div>
+                  <p class="m-desc">grilled banana, bacon, maple syrup and whipped cream</p>
+                </div>
+                <div class="m-item">
+                  <div class="m-row"><span class="m-name">Smashed Avo on Rye Toast</span><span class="m-dots"></span><span class="m-price">$25.90</span></div>
+                  <p class="m-desc">grilled tomatoes, portobello mushrooms, capsicum and red onion, crumbled feta, olive oil. Add eggs +$6.00 / haloumi +$8.50 / salmon +$10.00</p>
+                </div>
+                <div class="m-item">
+                  <div class="m-row"><span class="m-name">Full Kiwi Breakfast</span><span class="m-dots"></span><span class="m-price">$27.50</span></div>
+                  <p class="m-desc">bacon, 2 poached eggs, sausages, grilled tomato, portobello mushroom, hash brown and baked beans on wholegrain toast. Add 100g steak +$9.00</p>
+                </div>
+                <div class="m-extra">
+                  <p class="m-extra-label">Side orders</p>
+                  <p class="m-extra-body">Gluten free toast $2.90 &middot; Eggs, hash browns, sausages or grilled tomato $4.00 each &middot; Scrambled eggs $6.60 &middot; Bacon, avocado or mushrooms $7.20 each &middot; Grilled haloumi $8.50 &middot; Smoked salmon $10.90</p>
+                </div>
               </div>
             </div>
           </div>
-          <div class="page-face page-back"></div>
+          <div class="leaf-back" aria-hidden="true"></div>
         </div>
 
-        <!-- PAGE 2: LUNCH -->
-        <div class="page page-content" id="page-2">
-          <div class="page-face page-front">
-            <div class="menu-page-inner">
-              <div class="menu-img" style="background-image:url('images/breakfast-stack.jpg')"></div>
-              <h3 class="menu-cat">Lunch</h3>
-              <p class="menu-time">11:30am &ndash; 3:30pm &middot; No surcharges on public holidays</p>
-              <div class="menu-items">
-                <div class="m-item"><div class="m-row"><span class="m-name">French Fries</span><span class="m-price">$9.90</span></div><span class="m-desc">With tomato sauce and aioli</span></div>
-                <div class="m-item"><div class="m-row"><span class="m-name">Potato Wedges</span><span class="m-price">$21.50</span></div><span class="m-desc">Cheese, bacon, sour cream & sweet chilli / or chilli mince, cheese & sour cream</span></div>
-                <div class="m-item"><div class="m-row"><span class="m-name">Salt & Pepper Squid</span><span class="m-price">$20.50</span></div><span class="m-desc">Crispy apple slaw and chilli lime dressing</span></div>
-                <div class="m-item"><div class="m-row"><span class="m-name">B.L.A.T</span><span class="m-price">$23.50</span></div><span class="m-desc">Bacon, lettuce, avocado, tomato on sourdough, fries & aioli</span></div>
-                <div class="m-item"><div class="m-row"><span class="m-name">Warm Kumara Salad</span><span class="m-price">$21.90</span></div><span class="m-desc">Baby leaves, walnuts, tomatoes, feta, honey balsamic</span></div>
-                <div class="m-item"><div class="m-row"><span class="m-name">Grilled Chicken Salad</span><span class="m-price">$23.50</span></div><span class="m-desc">Quinoa, cashews, cucumber, feta, pickled onion, kumara, mango dressing</span></div>
-                <div class="m-item"><div class="m-row"><span class="m-name">The Riverside Club Sandwich</span><span class="m-price">$24.50</span></div><span class="m-desc">Chicken, bacon, egg, Swiss cheese, tomato, lettuce, aioli, fries</span></div>
-                <div class="m-item"><div class="m-row"><span class="m-name">BBQ Chicken & Pineapple Burger</span><span class="m-price">$24.90</span></div><span class="m-desc">Bacon, Swiss cheese, ciabatta bun, fries, BBQ sauce</span></div>
-                <div class="m-item"><div class="m-row"><span class="m-name">Burdens Vegetarian Burger</span><span class="m-price">$23.90</span></div><span class="m-desc">Pumpkin, chickpea, quinoa & feta, haloumi, portobello, honey balsamic</span></div>
-                <div class="m-item"><div class="m-row"><span class="m-name">NZ Lamb Burger</span><span class="m-price">$25.90</span></div><span class="m-desc">Lettuce, tomato, grilled onion, ciabatta, fries, minted yoghurt</span></div>
-                <div class="m-item"><div class="m-row"><span class="m-name">Grilled Steak & Smoked Cheddar Sandwich</span><span class="m-price">$27.50</span></div><span class="m-desc">Focaccia, lettuce, tomato, caramelised onion, fries, aioli</span></div>
-                <div class="m-item"><div class="m-row"><span class="m-name">Beer Battered Fish of the Day</span><span class="m-price">$27.50</span></div><span class="m-desc">Slaw, fries, tartare sauce, lemon</span></div>
-                <div class="m-item"><div class="m-row"><span class="m-name">Children's Meals</span><span class="m-price">$16.00</span></div><span class="m-desc">Nuggets & fries / mini burger / fish bites / hotcakes with banana</span></div>
+        <!-- Leaf 2: LUNCH -->
+        <div class="leaf" data-leaf="2">
+          <div class="leaf-front">
+            <button class="acc-header" data-panel="2" aria-expanded="false">
+              <span>Lunch</span><span class="acc-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="acc-body">
+              <div class="page-img img-lunch" role="img" aria-label="Belgian waffle stack with banana and bacon"></div>
+              <div class="page-scroll">
+                <div class="page-title">
+                  <h3>Lunch</h3>
+                  <span>11:30am &ndash; 3:30pm</span>
+                </div>
+                <p class="page-note">No surcharges on public holidays</p>
+
+                <div class="m-item">
+                  <div class="m-row"><span class="m-name">French Fries</span><span class="m-dots"></span><span class="m-price">$9.90</span></div>
+                  <p class="m-desc">with tomato sauce and aioli</p>
+                </div>
+                <div class="m-item">
+                  <div class="m-row"><span class="m-name">Potato Wedges</span><span class="m-dots"></span><span class="m-price">$21.50</span></div>
+                  <p class="m-desc">cheese, bacon, sour cream and sweet Thai chilli / or chilli mince, cheese and sour cream</p>
+                </div>
+                <div class="m-item">
+                  <div class="m-row"><span class="m-name">Nachos <span class="tag tag-v">V option</span></span><span class="m-dots"></span><span class="m-price">$21.90</span></div>
+                  <p class="m-desc">melted cheese, sour cream, salsa, guacamole &amp; choice of chilli beef / chicken tenders / spicy vegetarian beans</p>
+                </div>
+                <div class="m-item">
+                  <div class="m-row"><span class="m-name">Salt and Pepper Squid</span><span class="m-dots"></span><span class="m-price">$20.50</span></div>
+                  <p class="m-desc">crispy apple slaw and chilli lime dressing</p>
+                </div>
+                <div class="m-item">
+                  <div class="m-row"><span class="m-name">B.L.A.T</span><span class="m-dots"></span><span class="m-price">$23.50</span></div>
+                  <p class="m-desc">crispy bacon, lettuce, avocado and tomato on home-baked sourdough, with fries and aioli</p>
+                </div>
+                <div class="m-item">
+                  <div class="m-row"><span class="m-name">Warm Kumara Salad <span class="tag tag-v">V</span></span><span class="m-dots"></span><span class="m-price">$21.90</span></div>
+                  <p class="m-desc">baby leaves, toasted walnuts, tomatoes, feta, honey balsamic. Add chicken +$8.00 / haloumi +$8.50 / salmon +$10.90</p>
+                </div>
+                <div class="m-item">
+                  <div class="m-row"><span class="m-name">Grilled Chicken Salad</span><span class="m-dots"></span><span class="m-price">$23.50</span></div>
+                  <p class="m-desc">quinoa, roast cashews, tomatoes, cucumber, salad leaves, feta, pickled onion, kumara shavings, mango dressing</p>
+                </div>
+                <div class="m-item">
+                  <div class="m-row"><span class="m-name">The Riverside Club Sandwich</span><span class="m-dots"></span><span class="m-price">$24.50</span></div>
+                  <p class="m-desc">grilled chicken, bacon, egg, Swiss cheese, tomato, lettuce, aioli, with fries and tomato sauce</p>
+                </div>
+                <div class="m-item">
+                  <div class="m-row"><span class="m-name">BBQ Chicken &amp; Bacon Burger</span><span class="m-dots"></span><span class="m-price">$24.90</span></div>
+                  <p class="m-desc">Swiss cheese and pineapple, lettuce and tomato on artisan ciabatta, with fries and BBQ sauce</p>
+                </div>
+                <div class="m-item">
+                  <div class="m-row"><span class="m-name">Burdens Vegetarian Burger <span class="tag tag-v">V</span></span><span class="m-dots"></span><span class="m-price">$23.90</span></div>
+                  <p class="m-desc">pumpkin, chickpea, quinoa &amp; feta patty, grilled haloumi, portobello, lettuce, tomato, grilled onion, honey balsamic</p>
+                </div>
+                <div class="m-item">
+                  <div class="m-row"><span class="m-name">NZ Lamb Burger</span><span class="m-dots"></span><span class="m-price">$25.90</span></div>
+                  <p class="m-desc">lettuce, tomato, grilled onion, ciabatta bun, fries, minted yoghurt</p>
+                </div>
+                <div class="m-item">
+                  <div class="m-row"><span class="m-name">Grilled Open Steak &amp; Smoked Cheddar Sandwich</span><span class="m-dots"></span><span class="m-price">$27.50</span></div>
+                  <p class="m-desc">toasted focaccia, lettuce, tomato, caramelised onion, fries, aioli. Add fried egg +$3.00</p>
+                </div>
+                <div class="m-item">
+                  <div class="m-row"><span class="m-name">Beer Battered Fish of the Day</span><span class="m-dots"></span><span class="m-price">$27.50</span></div>
+                  <p class="m-desc">slaw, fries, tartare sauce and lemon wedge</p>
+                </div>
+                <div class="m-extra">
+                  <p class="m-extra-label kids">Children's meals &mdash; $16.00 <span class="tag tag-kids">Kids</span></p>
+                  <p class="m-extra-body">Chicken nuggets &amp; fries / mini burger with fries / fish bites &amp; chips / 3 hotcakes with banana, syrup and cream</p>
+                </div>
               </div>
             </div>
           </div>
-          <div class="page-face page-back"></div>
+          <div class="leaf-back" aria-hidden="true"></div>
         </div>
 
-        <!-- PAGE 3: DRINKS -->
-        <div class="page page-content" id="page-3">
-          <div class="page-face page-front">
-            <div class="menu-page-inner">
-              <div class="menu-img" style="background-image:url('images/coffee-cappuccino.jpg')"></div>
-              <h3 class="menu-cat">Drinks</h3>
-              <p class="menu-time">Absolutely no surcharges on public holidays</p>
-              <div class="menu-items">
-                <div class="m-item"><div class="m-row"><span class="m-name">Coffee</span><span class="m-price">$3.00&ndash;$7.70</span></div><span class="m-desc">Flat white, cappuccino, latte, long black, mocha, chai, hot chocolate, turmeric latte. Sm / Med / Bowl</span></div>
-                <div class="m-item"><div class="m-row"><span class="m-name">Manuka Honey & Ginger</span><span class="m-price">$5.50</span></div><span class="m-desc">Soothing and warming</span></div>
-                <div class="m-item"><div class="m-row"><span class="m-name">Iced Drinks</span><span class="m-price">$6.00&ndash;$9.50</span></div><span class="m-desc">Iced coffee, latte, mocha, chai, white chocolate frappe, iced banoffee</span></div>
-                <div class="m-item"><div class="m-row"><span class="m-name">Smoothies</span><span class="m-price">$8.50</span></div><span class="m-desc">Mango, passion fruit, feijoa, berry or banana. Combo $9.00</span></div>
-                <div class="m-item"><div class="m-row"><span class="m-name">Milkshakes</span><span class="m-price">$8.50</span></div><span class="m-desc">Chocolate, banana, vanilla, berry, caramel or lime. Combo $9.00</span></div>
-                <div class="m-item"><div class="m-row"><span class="m-name">Cold Drinks</span><span class="m-price">$5.80&ndash;$6.70</span></div><span class="m-desc">Phoenix Organic, Bundaberg, Coca-Cola range, kombucha, bottled water</span></div>
-                <div class="m-item"><div class="m-row"><span class="m-name">Fresh Juice</span><span class="m-price">$6.50</span></div><span class="m-desc">Orange or apple</span></div>
-                <div class="m-item"><div class="m-row"><span class="m-name">Tea</span><span class="m-price">from $5.20</span></div><span class="m-desc">Breakfast, Earl Grey, Manuka detox, chamomile, peppermint, green, fruit</span></div>
-                <div class="m-item"><div class="m-row"><span class="m-name">House Wine</span><span class="m-price">$8 glass / $47.50 btl</span></div><span class="m-desc">Sauvignon Blanc, Pinot Gris, Chardonnay, Merlot, Pinot Noir</span></div>
-                <div class="m-item"><div class="m-row"><span class="m-name">Sparkling Wine</span><span class="m-price">$10.50</span></div><span class="m-desc">Lindauer Brut 200ml</span></div>
-                <div class="m-item"><div class="m-row"><span class="m-name">Beer & Cider</span><span class="m-price">$9.50</span></div><span class="m-desc">Heineken, Steinlager, Corona, Stella, Peroni, Asahi, Speight's, Apple Cider</span></div>
+        <!-- Leaf 3: DRINKS -->
+        <div class="leaf" data-leaf="3">
+          <div class="leaf-front">
+            <button class="acc-header" data-panel="3" aria-expanded="false">
+              <span>Drinks</span><span class="acc-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="acc-body">
+              <div class="page-img img-drinks" role="img" aria-label="Cappuccino with latte art"></div>
+              <div class="page-scroll">
+                <div class="page-title">
+                  <h3>Drinks</h3>
+                  <span>Chiasso coffee</span>
+                </div>
+                <p class="page-note">Absolutely no surcharges on public holidays</p>
+
+                <p class="m-cat">Hot drinks</p>
+                <div class="m-list">
+                  <div class="m-sub"><span>Fluffy</span><span class="m-dots"></span><span class="m-price-s">$3.00</span></div>
+                  <div class="m-sub"><span>Short / long black, macchiato</span><span class="m-dots"></span><span class="m-price-s">$4.90</span></div>
+                  <div class="m-sub"><span>Americano</span><span class="m-dots"></span><span class="m-price-s">$4.90</span></div>
+                  <div class="m-sub"><span>Cappuccino</span><span class="m-dots"></span><span class="m-price-s">$5.50 / $6.00</span></div>
+                  <div class="m-sub"><span>Flat White</span><span class="m-dots"></span><span class="m-price-s">$5.50 / $6.00</span></div>
+                  <div class="m-sub"><span>Chai Latte, sweet or spicy</span><span class="m-dots"></span><span class="m-price-s">$5.50 / $6.00 / $7.50</span></div>
+                  <div class="m-sub"><span>Hot Chocolate</span><span class="m-dots"></span><span class="m-price-s">$5.50 / $6.00 / $7.50</span></div>
+                  <div class="m-sub"><span>Latte or Turmeric Latte</span><span class="m-dots"></span><span class="m-price-s">$6.00 / $7.50</span></div>
+                  <div class="m-sub"><span>Mochaccino</span><span class="m-dots"></span><span class="m-price-s">$5.80 / $6.50 / $7.70</span></div>
+                  <div class="m-sub"><span>Vienna Coffee</span><span class="m-dots"></span><span class="m-price-s">$6.00</span></div>
+                  <div class="m-sub"><span>Manuka Honey &amp; Ginger Drink</span><span class="m-dots"></span><span class="m-price-s">$5.50</span></div>
+                </div>
+                <p class="m-fine">Extras: Extra shot +$0.80 &middot; Decaf +$1.20 &middot; Soy, almond, oat or coconut milk +$1.20 &middot; Vanilla, hazelnut or caramel syrup +$1.40 &middot; Milk on the side +$0.50 &middot; Jug of cream +$1.50</p>
+
+                <p class="m-cat">Iced, milkshakes &amp; smoothies</p>
+                <p class="m-fine tight">Gluten and lactose free on request</p>
+                <div class="m-list">
+                  <div class="m-sub"><span>Iced Coffee, Chocolate or Chai</span><span class="m-dots"></span><span class="m-price-s">$8.50</span></div>
+                  <div class="m-sub"><span>Iced Americano</span><span class="m-dots"></span><span class="m-price-s">$6.00</span></div>
+                  <div class="m-sub"><span>Iced Latte / Iced Mocha</span><span class="m-dots"></span><span class="m-price-s">$7.70 / $8.90</span></div>
+                  <div class="m-sub"><span>White chocolate frappe / Iced Banoffee</span><span class="m-dots"></span><span class="m-price-s">$9.50</span></div>
+                  <div class="m-sub"><span>Smoothies &middot; Mango, Passion, Feijoa, Berry, Banana</span><span class="m-dots"></span><span class="m-price-s">$8.50 / combo $9.00</span></div>
+                  <div class="m-sub"><span>Milkshakes &middot; Choc, Banana, Vanilla, Berry, Caramel, Lime</span><span class="m-dots"></span><span class="m-price-s">$8.50 / combo $9.00</span></div>
+                </div>
+
+                <p class="m-cat">Cold drinks</p>
+                <div class="m-list">
+                  <div class="m-sub"><span>Phoenix Organic / Bundaberg / Coca-Cola range</span><span class="m-dots"></span><span class="m-price-s">$5.80</span></div>
+                  <div class="m-sub"><span>Bottled Water &middot; sparkling 500ml / still 750ml</span><span class="m-dots"></span><span class="m-price-s">$5.80</span></div>
+                  <div class="m-sub"><span>Kombucha</span><span class="m-dots"></span><span class="m-price-s">$6.70</span></div>
+                  <div class="m-sub"><span>Fresh Juices &middot; Orange or Apple. Add cordial +$1.00</span><span class="m-dots"></span><span class="m-price-s">$6.50</span></div>
+                </div>
+
+                <p class="m-cat">Teas</p>
+                <p class="m-extra-body">Pot for 1 $5.20 &middot; Pot for 2 $7.50 &middot; Peach or Lemon Iced Tea $5.90</p>
+                <p class="m-fine">Breakfast Blend, Earl Grey, Manuka Flower Detox, Chamomile, Peppermint, Lemon &amp; Ginger Green, Japanese Lime Green, Fruit Tea or Pure Green Tea</p>
+
+                <p class="m-cat">Wine &amp; beer</p>
+                <div class="m-list">
+                  <div class="m-sub"><span>House Wine &middot; glass / bottle (150ml serve)</span><span class="m-dots"></span><span class="m-price-s">$8.00 / $47.50</span></div>
+                  <div class="m-sub"><span>Sparkling &middot; Lindauer Brut 200ml</span><span class="m-dots"></span><span class="m-price-s">$10.50</span></div>
+                  <div class="m-sub"><span>Beer &amp; Cider</span><span class="m-dots"></span><span class="m-price-s">$9.50</span></div>
+                </div>
+                <p class="m-fine">Sauvignon Blanc, Pinot Gris, Chardonnay, Merlot, Pinot Noir &middot; Heineken, Steinlager Pure, Corona, Stella Artois, Monteith's Black, Peroni, Asahi, Speight's Mid, Tiger, Crystal Ultra Low Carb, Apple Cider. Gluten and dairy free available on request.</p>
               </div>
-              <p class="gf-note-small">Gluten and dairy free available on request</p>
             </div>
           </div>
-          <div class="page-face page-back"></div>
+          <div class="leaf-back" aria-hidden="true"></div>
         </div>
 
       </div>
 
-      <!-- NAV CONTROLS -->
-      <div class="menu-controls">
+      <!-- Book controls (desktop only) -->
+      <div class="menu-controls" id="menuControls">
         <button class="menu-arrow" id="prevBtn" aria-label="Previous page" disabled>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
         </button>
-        <div class="menu-dots" id="menuDots"></div>
-        <button class="menu-arrow" id="nextBtn" aria-label="Next page">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+        <div class="menu-dots" id="menuDots">
+          <button class="dot active" data-spread="0" aria-label="Cover"></button>
+          <button class="dot" data-spread="1" aria-label="Breakfast"></button>
+          <button class="dot" data-spread="2" aria-label="Lunch"></button>
+          <button class="dot" data-spread="3" aria-label="Drinks"></button>
+        </div>
+        <button class="menu-arrow menu-arrow-next" id="nextBtn" aria-label="Next page">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
         </button>
       </div>
     </div>
@@ -233,83 +423,120 @@
   <!-- ============ REVIEWS ============ -->
   <section class="reviews-section" id="reviews">
     <div class="section-head">
-      <h2>What people are saying</h2>
+      <p class="eyebrow" data-reveal>Loved locally</p>
+      <h2 data-reveal>What people are saying</h2>
     </div>
     <div class="reviews-grid">
-      <div class="review-card">
-        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-        <p>From the moment we entered the wait staff were right there. A big Kiwi breakfast, eggs benny and hotcakes arrived in ten minutes. The staff were warm and welcoming and nothing was a problem.</p>
-        <span class="review-source">TripAdvisor</span>
+      <div class="review-card" data-reveal>
+        <div class="stars" aria-label="5 stars">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17.8 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17.8 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17.8 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17.8 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17.8 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"/></svg>
+        </div>
+        <p class="review-quote">&ldquo;From the moment we entered, the wait staff were right there. A big Kiwi breakfast, eggs benny, hotcakes &mdash; arrived in 10 minutes. The staff were warm and welcoming. Nothing we asked for was a problem.&rdquo;</p>
+        <p class="review-source">&mdash; TripAdvisor reviewer</p>
       </div>
-      <div class="review-card">
-        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-        <p>Always excellent food and coffee here. Staff are very friendly and helpful, and the little gluten free cakes on the counter are so delicious. If you are in the Town Basin you must give this a try.</p>
-        <span class="review-source">TripAdvisor</span>
+      <div class="review-card" data-reveal>
+        <div class="stars" aria-label="5 stars">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17.8 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17.8 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17.8 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17.8 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17.8 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"/></svg>
+        </div>
+        <p class="review-quote">&ldquo;Always excellent food and coffee here. Staff are very friendly and helpful. The little gluten free cakes on the counter under a glass cover are so very delicious. If you are in the Town Basin you must give this a try.&rdquo;</p>
+        <p class="review-source">&mdash; TripAdvisor reviewer</p>
       </div>
-      <div class="review-card">
-        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-        <p>Lots of food options, great service and reasonable prices. There are many cafes to choose from on the riverside but our experience here was excellent.</p>
-        <span class="review-source">Restaurant Guru</span>
+      <div class="review-card" data-reveal>
+        <div class="stars" aria-label="5 stars">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17.8 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17.8 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17.8 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17.8 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17.8 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"/></svg>
+        </div>
+        <p class="review-quote">&ldquo;Lots of food options, great service and reasonable prices. Many cafes to choose from on the Riverside but our experience was excellent.&rdquo;</p>
+        <p class="review-source">&mdash; Restaurant Guru reviewer</p>
       </div>
     </div>
-    <div class="stats-strip">
-      <div class="stat"><strong>#17</strong><span>of 149 Whangarei restaurants</span></div>
-      <div class="stat"><strong>4.2</strong><span>across 1,482 reviews</span></div>
+    <div class="stats-strip" data-reveal>
+      <div class="stat"><strong>#17</strong><span>of 149 Whangarei restaurants &middot; TripAdvisor</span></div>
+      <div class="stat"><strong>4.2 &#9733;</strong><span>across 1,482 reviews &middot; Restaurant Guru</span></div>
       <div class="stat"><strong>3,176</strong><span>Facebook check-ins</span></div>
+    </div>
+    <div class="reviews-links" data-reveal>
+      <a href="https://www.tripadvisor.co.nz/Restaurant_Review-g609174-d1103331-Reviews-Riverside_Cafe-Whangarei_Northland_Region_North_Island.html" target="_blank" rel="noopener">View on TripAdvisor</a>
+      <a href="https://www.facebook.com/riversidecafe/" target="_blank" rel="noopener">Find us on Facebook</a>
     </div>
   </section>
 
   <!-- ============ GALLERY ============ -->
   <section class="gallery-section" id="gallery">
     <div class="section-head">
-      <h2>Come and sit with us</h2>
-      <p>Indoor and outdoor seating overlooking the Hatea River and Town Basin Marina.</p>
+      <p class="eyebrow" data-reveal>The setting</p>
+      <h2 data-reveal>Come and sit with us</h2>
+      <p data-reveal>Indoor and outdoor seating overlooking the Hatea River and Town Basin Marina.</p>
     </div>
     <div class="gallery-grid">
-      <img class="gallery-item" src="images/eggs-benedict.jpg" alt="Eggs Benedict with hollandaise on an English muffin" loading="lazy">
-      <img class="gallery-item" src="images/coffee-cappuccino.jpg" alt="Cappuccino with latte art" loading="lazy">
-      <img class="gallery-item" src="images/breakfast-stack.jpg" alt="Belgian waffle stack with banana and bacon" loading="lazy">
-      <img class="gallery-item" src="images/hero-composite.jpeg" alt="Riverside Cafe seating overlooking the Town Basin Marina" loading="lazy">
+      <img class="gallery-item" data-reveal src="images/riverside-dusk.jpeg" alt="Riverside Cafe terrace at dusk beside the Hatea River" width="1200" height="896" loading="lazy">
+      <img class="gallery-item" data-reveal src="images/breakfast-stack.jpg" alt="Belgian waffle stack with banana and bacon" width="1200" height="900" loading="lazy">
+      <img class="gallery-item" data-reveal src="images/coffee-cappuccino.jpg" alt="Cappuccino with latte art" width="1200" height="900" loading="lazy">
+      <img class="gallery-item" data-reveal src="images/indoor-seating.jpeg" alt="Indoor seating at Riverside Cafe with marina views" width="1200" height="896" loading="lazy">
+      <img class="gallery-item" data-reveal src="images/eggs-benedict.jpg" alt="Eggs Benedict with hollandaise on an English muffin" width="1200" height="900" loading="lazy">
+      <img class="gallery-item" data-reveal src="images/marina-aerial.jpeg" alt="Aerial view of the Town Basin Marina, Whangarei" width="1200" height="896" loading="lazy">
     </div>
-    <p class="gallery-note">All dishes made fresh daily. Visit us to see the full cabinet selection.</p>
+    <p class="gallery-note" data-reveal>All dishes made fresh daily. Visit us to see the full cabinet selection.</p>
   </section>
 
   <!-- ============ FIND US ============ -->
   <section class="find-section" id="find-us">
     <div class="section-head">
-      <h2>Come find us</h2>
+      <p class="eyebrow" data-reveal>Visit us</p>
+      <h2 data-reveal>Come find us</h2>
     </div>
     <div class="find-grid">
-      <div class="find-details">
+      <div class="find-details" data-reveal>
         <div class="find-row">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          <div><strong>Address</strong><p>14 Quayside, Town Basin, Whangarei 0110</p></div>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s-7-6.3-7-11a7 7 0 0 1 14 0c0 4.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          <div><strong>14 Quayside, Town Basin</strong><p>Whangarei 0110</p></div>
         </div>
         <div class="find-row">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.4-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
           <div><strong>Phone</strong><p><a href="tel:094300467">09 430 0467</a></p></div>
         </div>
         <div class="find-row">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
           <div><strong>Email</strong><p><a href="mailto:info@riversidecafe.co.nz">info@riversidecafe.co.nz</a></p></div>
         </div>
         <div class="find-row">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke-linecap="round"/></svg>
           <div><strong>Hours</strong><p>Monday to Sunday, 8am to 5pm</p></div>
         </div>
         <div class="find-badges">
-          <span class="badge">Free parking</span>
-          <span class="badge">Free WiFi</span>
+          <span class="badge">Free parking at Town Basin</span>
+          <span class="badge">Free WiFi inside</span>
           <span class="badge">Fully licensed</span>
-          <span class="badge">Counter service</span>
+          <span class="badge">Counter service &mdash; order &amp; pay at the counter</span>
         </div>
       </div>
-      <div class="find-map">
+      <div class="find-map" data-reveal>
         <iframe
-          src="https://www.google.com/maps?q=14+Quayside+Town+Basin+Whangarei&output=embed"
+          src="https://www.google.com/maps?q=Riverside%20Cafe%2014%20Quayside%20Town%20Basin%20Whangarei&output=embed"
           width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
           referrerpolicy="no-referrer-when-downgrade" title="Riverside Cafe location"></iframe>
       </div>
+    </div>
+    <div class="find-social" data-reveal>
+      <a href="https://www.facebook.com/riversidecafe/" target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12z"/></svg>
+        Facebook
+      </a>
+      <a href="https://www.tripadvisor.co.nz/Restaurant_Review-g609174-d1103331-Reviews-Riverside_Cafe-Whangarei_Northland_Region_North_Island.html" target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="7" cy="13" r="4"/><circle cx="17" cy="13" r="4"/><path d="M7 9c2-2 8-2 10 0" stroke-linecap="round"/></svg>
+        TripAdvisor
+      </a>
     </div>
   </section>
 
@@ -317,26 +544,31 @@
   <footer class="footer">
     <div class="footer-inner">
       <div class="footer-col">
-        <h4>Riverside Cafe</h4>
-        <p>14 Quayside, Town Basin<br>Whangarei 0110</p>
-        <p>Open 7 days, 8am to 5pm</p>
+        <div class="footer-brand">
+          <svg width="28" height="28" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <path d="M34 8 L34 40 L13 40 C13 28 22 14 34 8 Z" fill="#2A7D8E"/>
+            <path d="M37 12 L37 40 L51 40 C51 30 45 19 37 12 Z" fill="#3a8ea0"/>
+            <path d="M8 44 C12 52 22 56 32 56 C42 56 52 52 56 44 C44 47 20 47 8 44 Z" fill="#F5EDD8"/>
+          </svg>
+          <span>Riverside Caf&eacute;</span>
+        </div>
+        <p>14 Quayside, Town Basin, Whangarei<br>Open 7 days &middot; 8am&ndash;5pm</p>
       </div>
       <div class="footer-col">
-        <h4>Find your way around</h4>
+        <h4>Award-winning Chiasso coffee</h4>
+        <p>Serving Whangarei's Town Basin &mdash; great food, premium coffee and the best seat on the water.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick links</h4>
         <a href="#menu">Menu</a>
         <a href="#gallery">Gallery</a>
-        <a href="#reviews">Reviews</a>
-        <a href="#find-us">Find Us</a>
-      </div>
-      <div class="footer-col">
-        <h4>Stay in touch</h4>
-        <p><a href="tel:094300467">09 430 0467</a></p>
-        <p><a href="mailto:info@riversidecafe.co.nz">info@riversidecafe.co.nz</a></p>
+        <a href="#find-us">Find us</a>
         <a href="https://www.facebook.com/riversidecafe/" target="_blank" rel="noopener">Facebook</a>
       </div>
     </div>
     <div class="footer-bottom">
-      <p>&copy; <span id="year"></span> Riverside Cafe. Website by Medz Web Services.</p>
+      <p>&copy; <span id="year"></span> Riverside Caf&eacute;</p>
+      <p>Website by <a href="https://medzsite.netlify.app/" target="_blank" rel="noopener">Medz Web Services</a> &mdash; Whangarei</p>
     </div>
   </footer>
 
